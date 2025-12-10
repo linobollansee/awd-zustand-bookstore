@@ -1,24 +1,23 @@
 /* components/FilterBar.js */
-import React, {ChangeEvent} from 'react';
-import { useFilter } from '../context/FilterContext';
+import React, { ChangeEvent } from "react";
+import { useAppStore } from "../store/useAppStore";
 
 function FilterBar() {
-  // Get searchTerm and setSearchTerm from FilterContext
-  const { searchTerm, setSearchTerm } = useFilter();
+  // Subscribe only to setSearchTerm (not searchTerm)
+  const setSearchTerm = useAppStore((state) => state.setSearchTerm);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value); // Updates context state
+    setSearchTerm(e.target.value);
   };
 
-  console.log('FilterBar rendered');
+  console.log("FilterBar rendered");
 
   return (
-    <div style={{ marginTop: '20px' }}>
+    <div style={{ marginTop: "20px" }}>
       <input
         type="text"
         placeholder="Search books..."
-        value={searchTerm}
-        onChange={handleChange} // Causes re-renders on every keystroke
+        onChange={handleChange}
       />
     </div>
   );

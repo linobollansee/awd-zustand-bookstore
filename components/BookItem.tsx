@@ -1,10 +1,11 @@
 /* components/BookItem.js */
-import React from 'react';
-import { useCart } from '../context/CartContext';
-import {Book} from "./BookList";
+import React from "react";
+import { useAppStore } from "../store/useAppStore";
+import { Book } from "./BookList";
 
-function BookItem({ book }: {book: Book}) {
-  const { addToCart } = useCart();
+function BookItem({ book }: { book: Book }) {
+  // Subscribe only to addToCart action
+  const addToCart = useAppStore((state) => state.addToCart);
 
   const handleAddClick = () => {
     addToCart(book);
@@ -15,9 +16,9 @@ function BookItem({ book }: {book: Book}) {
   return (
     <div
       style={{
-        border: '1px solid #ccc',
-        padding: '10px',
-        marginBottom: '10px',
+        border: "1px solid #ccc",
+        padding: "10px",
+        marginBottom: "10px",
       }}
     >
       <h3>{book.title}</h3>
